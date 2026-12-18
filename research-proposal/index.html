@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <title>Guitalele — Interactive Experience</title>
+
+   <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<script type="module"
+    src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js">
+</script>
+
+<style>
+
+    /* RESET */
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        font-family: Arial, Helvetica, sans-serif;
+        background: #222;
+        color: #f4f3ef;
+    }
+
+
+    /* INTRO SECTION */
+
+    .intro {
+        min-height: 100vh;
+        width: 100%;
+
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+
+        padding: 100px 12%;
+
+        background: #222;
+    }
+
+    .intro .section-number {
+        margin-bottom: 55px;
+    }
+
+    .intro h1 {
+        font-size: clamp(22px, 5vw, 80px);
+        line-height: 1;
+        font-weight: 400;
+        margin-bottom: 35px;
+        letter-spacing: -3px;
+    }
+
+    .intro p {
+        color: #aaa;
+        max-width: 900px;
+    }
+
+     b {
+        color: #d8d5d5;
+    }
+
+
+    /* SPLIT SCREEN LAYOUT */
+
+    .layout {
+        display: grid;
+        grid-template-columns: 50% 50%;
+        align-items: start;
+    }
+
+
+    /* LEFT SIDE - MODEL VIEW */
+
+    .model-container {
+        position: sticky;
+        top: 0;
+
+        height: 100vh;
+        width: 100%;
+
+        background: #222;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        overflow: hidden;
+    }
+
+    model-viewer {
+        width: 100%;
+        height: 100%;
+
+        background-color: transparent;
+
+        --poster-color: transparent;
+        --progress-bar-color: #222;
+        --progress-bar-height: 3px;
+
+        transition: opacity .5s ease;
+    }
+
+    .model-label {
+        position: absolute;
+        bottom: 35px;
+        left: 40px;
+
+        font-size: 11px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+
+        color: #777;
+        z-index: 2;
+
+        pointer-events: none;
+    }
+
+
+    /* HOTSPOTS */
+
+    .Hotspot {
+        background: white;
+        border: none;
+        border-radius: 50%;
+        width: 16px;
+        height: 16px;
+
+        box-shadow: 0 0 0 5px rgba(255,255,255,.3);
+
+        cursor: pointer;
+    }
+
+    .HotspotAnnotation {
+        position: absolute;
+        transform: translate(20px, -50%);
+
+        background: white;
+        padding: 8px 12px;
+
+        border-radius: 3px;
+        font-size: 12px;
+        white-space: nowrap;
+        color: #222;
+    }
+
+
+    /* RIGHT SIDE - CONTENT */
+
+    .content {
+        width: 100%;
+    }
+
+    .section {
+        min-height: 100vh;
+        padding: 100px 8%;
+
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+
+        border-bottom: 1px solid #444;
+    }
+
+    .section-number {
+        font-size: 18px;
+        letter-spacing: 2px;
+        color: #dedddd;
+
+        margin-bottom: 55px;
+    }
+
+    .eyebrow {
+        font-size: 14px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+
+        color: #999;
+        margin-bottom: 25px;
+    }
+
+    h2 {
+        font-size: clamp(34px, 4vw, 55px);
+        line-height: 1.05;
+        font-weight: 400;
+
+        margin-bottom: 30px;
+        letter-spacing: -2px;
+    }
+
+    p {
+        font-size: 18px;
+        line-height: 1.9;
+        color: #aaa;
+
+        max-width: 600px;
+    }
+
+
+    /* BUTTON */
+
+    .button {
+        display: inline-block;
+        width: fit-content;
+
+        margin-top: 40px;
+        padding: 16px 25px;
+
+        border: 1px solid #aaa;
+
+        text-decoration: none;
+        text-transform: uppercase;
+
+        font-size: 10px;
+        letter-spacing: 2px;
+
+        color: #f4f3ef;
+
+        transition: all .3s ease;
+    }
+
+    .button:hover {
+        background: #f4f3ef;
+        color: #222;
+    }
+
+
+    /* FOOTER */
+
+    .footer {
+        padding: 35px 12%;
+        font-size: 10px;
+        letter-spacing: 2px;
+        color: #999;
+    }
+
+
+    /* MOBILE */
+
+    @media (max-width: 768px) {
+
+        .intro {
+            min-height: 100vh;
+            padding: 70px 10%;
+        }
+
+        .layout {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .model-container {
+            position: sticky;
+            top: 0;
+            height: 50vh;
+            z-index: 10;
+        }
+
+        model-viewer {
+            width: 100%;
+            height: 100%;
+        }
+
+        .model-label {
+            bottom: 15px;
+            left: 20px;
+        }
+
+        .section {
+            min-height: 75vh;
+            padding: 70px 10%;
+        }
+
+        .section-number {
+            margin-bottom: 35px;
+        }
+
+    }
+
+</style>
+
+</head>
+
+
+<body>
+
+    <!-- SECTION 01 - FULL SCREEN INTRO -->
+
+<section class="intro">
+
+    <div class="section-number">
+        Jesús Jara López - Phd Student. Faculty of Education. Autonomous University of Madrid
+    </div>
+
+    <h1>
+        Research Residency Proposal
+    </h1>
+
+    <p>
+        My PhD research focuses on the use of <b>block-based programming</b> in music education. 
+        My hypothesis is that block-based programming is an effective way to teach children <b>contemporary musical languages</b>.<br/>
+        This research has developed into a survey to evaluate the use of different block-based music tools for children, 
+        such as Scratch, Micro:bit, and ToneBlock. 
+        It has also involved a collaboration with our Faculty of Computer Science to develop new technologies, such as <b>LudiTone</b>, 
+        a framework for learning sound synthesis through code blocks.
+        For this residency, I would like to explore instrument building and <b>tangible interfaces</b> within my research.
+    </p>
+
+    <a href="#concept" class="button">
+        Use the scroll to find out more
+    </a>
+
+</section>
+
+
+
+<!-- SECTIONS 02 ONWARDS - SPLIT SCREEN -->
+
+<div class="layout">
+
+
+    <!-- LEFT COLUMN - STICKY MODEL VIEWER -->
+
+    <aside class="model-container">
+
+        <model-viewer
+            id="mainModel"
+            src="guitalele3.glb"
+            ar
+            ar-modes="webxr scene-viewer quick-look"
+            camera-controls
+            tone-mapping="neutral"
+            poster="poster.webp"
+            shadow-intensity="1"
+            autoplay>
+
+            <button
+                class="Hotspot"
+                slot="hotspot-3"
+                data-surface="0 0 0 0 0 1 0.5 0"
+                data-visibility-attribute="visible">
+
+                <div class="HotspotAnnotation">
+                    Bela board
+                </div>
+
+            </button>
+
+            <button
+                class="Hotspot"
+                slot="hotspot-4"
+                data-surface="2 0 116826 116364 116368 2.004 819.426 -820.430"
+                data-visibility-attribute="visible">
+
+                <div class="HotspotAnnotation">
+                    Trill sensors
+                </div>
+
+            </button>
+
+        </model-viewer>
+
+
+        <div class="model-label" id="modelLabel">
+            GUITALELE PROTOTYPE
+        </div>
+
+    </aside>
+
+
+
+    <!-- RIGHT COLUMN - SCROLLING CONTENT -->
+
+    <main class="content">
+
+
+        <!-- SECTION 02 -->
+
+        <section class="section" id="concept" data-model="0">
+
+            <div class="section-number">
+                INSTRUMENT BUILDING
+            </div>
+
+            <div class="eyebrow">  </div>
+
+            <h2>
+                Music Fab Lab
+            </h2>
+
+            <p>
+                As a part of a side project focused on accessibility, I built a musical instrument intented for people with disabilities. 
+                The first prototype had a few interesting and successfull ideas, but it lacked playability. 
+                For this project I used the <b>bela platform</b>. <br/>
+                <br/>Part of the <b>goal of the residency is to redesign</b> this instrument,
+                for better performance and more complex and flexible interaction. <br/>
+                <br/>
+                But, what if the programming of such tool was also <b>developed by kids</b>?
+                <br/>
+                That is when <b>block-based programming</b> can be useful.
+            </p>
+
+        </section>
+
+
+        <!-- SECTION 03 - SWITCH TO SECOND MODEL -->
+
+        <section class="section" data-model="1">
+
+            <div class="section-number">
+                SOFTWARE DEVELOPMENT
+            </div>
+
+            <h2>
+                A NEW LANGUAGE FOR THE BELA
+            </h2>
+
+            <p>
+                Nowadays the Bela platform <b>accepts scripts</b> from Pure Data, C++, Supercollider, Faust, Csound, etc.<br/>
+                Those languages are great but they are not very accessible for children. <b>Blockly</b>, the google library 
+                for building block-based programming languages uses blocks and JavaScript to put together pre-defined functions and code
+                in other languages. <br/>
+                The <b>second goal of my research</b> would be to develop a blockly platform to program the Bela inside the same web server
+                that runs on the Bela Platform.<br/><br/>
+                It should be possible to run it in real time by translating block-based code into C++ predefine scripts. 
+            </p>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+        <!-- SECTION 04 -->
+
+        <section class="intro">
+
+            <div class="section-number">
+                International Doctorate Mention (3 months residency)
+            </div>
+
+            <h2>
+                Calendar proposal
+            </h2>
+
+            <p>
+                <b>July 2027</b> - Development of software with blockly to use as interface for Bela.<br/>
+                <b>September 2027</b> - Participation on postdigital summer school 2027. Interviews with professors and researchers.<br/>
+                <b>October 2027</b> - Redesign existing instruments and other ideas to use with children. <br/>
+            </p>
+            
+            <p>
+                <br/>
+                This research residency does not require funding.
+            </p>
+
+            <a href="mailto:jesus.jara@estudiante.uam.es" class="button">
+                jesus.jara@estudiante.uam.es
+            </a>
+
+        </section>
+
+
+<!-- MODEL SWITCHING SCRIPT -->
+
+<script>
+
+    const modelViewer = document.getElementById("mainModel");
+
+    const modelLabel = document.getElementById("modelLabel");
+
+    const sections = document.querySelectorAll("[data-model]");
+
+    const labels = document.querySelectorAll(".HotspotAnnotation");
+
+
+    // DEFINE YOUR MODELS HERE
+
+    const models = {
+
+        0: {
+            src: "guitalele3.glb",
+            label: "GUITALELE PROTOTYPE",
+            hotspot1: "Bela board",
+            hotspot2: "Trill sensors",
+        },
+
+        1: {
+            src: "blockly.glb",
+            label: "BLOCKLY LIBRARY",
+            hotspot1: "Code blocks",
+            hotspot2: "Run on browser",
+        }
+
+    };
+
+
+    let currentModel = 0;
+
+
+    // CHANGE MODEL
+
+    function changeModel(modelIndex) {
+
+        if (modelIndex === currentModel) return;
+
+        const model = models[modelIndex];
+
+        if (!model) return;
+
+        currentModel = modelIndex;
+
+        // Fade out
+
+        modelViewer.style.opacity = 0;
+
+        setTimeout(() => {
+
+            modelViewer.src = model.src;
+
+            modelLabel.textContent = model.label;
+
+            labels[0].innerHTML = model.hotspot1;
+            labels[1].innerHTML = model.hotspot2;
+
+            // Fade in after model starts loading
+
+            modelViewer.addEventListener("load", function onLoad() {
+
+                modelViewer.style.opacity = 1;
+
+                modelViewer.removeEventListener("load", onLoad);
+
+            });
+
+        }, 500);
+
+    }
+
+
+    // DETECT WHICH SECTION IS VISIBLE
+
+    const observer = new IntersectionObserver((entries) => {
+
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+
+                const modelIndex = Number(entry.target.dataset.model);
+
+                changeModel(modelIndex);
+
+            }
+
+        });
+
+    }, {
+
+        threshold: 0.5
+
+    });
+
+
+    // OBSERVE ALL SECTIONS
+
+    sections.forEach(section => {
+
+        observer.observe(section);
+
+    });
+
+
+
+</script>
+
+
+</body>
+</html>

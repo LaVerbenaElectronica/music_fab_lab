@@ -1,0 +1,10 @@
+<model-viewer src="guitalele3.glb" ar ar-modes="webxr scene-viewer quick-look" camera-controls tone-mapping="neutral" poster="poster.webp" shadow-intensity="1" autoplay>
+    <button class="Hotspot" slot="hotspot-3" data-surface="0 0 81474 80448 80475 -7.562 11.973 -3.411" data-visibility-attribute="visible">
+        <div class="HotspotAnnotation">Bela board</div>
+    </button><button class="Hotspot" slot="hotspot-4" data-surface="2 0 116826 116364 116368 2.004 819.426 -820.430" data-visibility-attribute="visible">
+        <div class="HotspotAnnotation">Support for trills</div>
+    </button>
+    <div class="progress-bar hide" slot="progress-bar">
+        <div class="update-bar"></div>
+    </div>
+</model-viewer>
