@@ -243,11 +243,26 @@
         color: #999;
     }
 
-
+    .logo {
+        position: fixed;
+        top: 30px;
+        right: 40px;
+        width: 80px;
+        height: auto;
+        z-index: 1000;
+        object-fit: contain;
+    }
     /* MOBILE */
 
     @media (max-width: 768px) {
 
+        .logo {
+            top: 20px;
+            right: 20px;
+            width: 65px;
+        }
+
+        
         .intro {
             min-height: 100vh;
             padding: 70px 10%;
@@ -297,6 +312,8 @@
 
 <body>
 
+<img src="logouam.png" alt="Logo" class="logo">    
+    
     <!-- SECTION 01 - FULL SCREEN INTRO -->
 
 <section class="intro">
